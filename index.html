@@ -2299,26 +2299,26 @@
         const waHref = buildWaUrl(`${msgs.servicePrefix}${data.title}${msgs.serviceSuffix}`);
         return `
           <article
-            class="service-stack-card ${theme.cardBg} rounded-2xl border ${theme.border} shadow-soft p-5 sm:p-7"
+            class="service-stack-card ${theme.cardBg} rounded-2xl border ${theme.border} shadow-soft p-4 sm:p-7"
             style="--stack-top: ${stickyTop}px; z-index: ${idx + 1}; --stack-idx: ${idx};"
           >
             <div class="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
               <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br ${theme.glow} blur-2xl"></div>
             </div>
-            <div class="relative grid md:grid-cols-12 gap-5 sm:gap-6 items-center">
+            <div class="relative grid md:grid-cols-12 gap-4 sm:gap-6 items-center">
               <div class="md:col-span-8 min-w-0">
-                <div class="flex items-center gap-3 mb-3.5">
-                  <div class="w-11 h-11 rounded-xl ${theme.iconBg} flex items-center justify-center shrink-0">
+                <div class="flex items-center gap-3 mb-2.5 sm:mb-3.5">
+                  <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${theme.iconBg} flex items-center justify-center shrink-0">
                     <i data-lucide="${svc.icon}" class="w-5 h-5"></i>
                   </div>
                   <span class="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border ${theme.badge}">${num} / 06</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-obsidian dark:text-white mb-2">${data.title}</h3>
-                <p class="text-sm sm:text-[15px] text-mutedInk dark:text-slate-300 leading-relaxed mb-4">${data.desc}</p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  ${data.tags.map(t => `<span class="text-xs font-medium px-2.5 py-1 rounded-full border ${theme.tag}">${t}</span>`).join('')}
+                <h3 class="text-lg sm:text-2xl font-bold text-obsidian dark:text-white mb-1.5 sm:mb-2">${data.title}</h3>
+                <p class="text-xs sm:text-[15px] text-mutedInk dark:text-slate-300 leading-relaxed mb-3 sm:mb-4">${data.desc}</p>
+                <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3.5 sm:mb-4">
+                  ${data.tags.map(t => `<span class="text-[11px] sm:text-xs font-medium px-2.5 py-0.5 sm:py-1 rounded-full border ${theme.tag}">${t}</span>`).join('')}
                 </div>
-                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full ${theme.btn} text-xs sm:text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full ${theme.btn} text-xs sm:text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
                   <span>${currentLang === 'bn' ? 'সার্ভিসটি নিন' : 'Get this service'}</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -3253,11 +3253,6 @@
     function updateServiceStackDepth() {
       const cards = Array.from(document.querySelectorAll('.service-stack-card'));
       if (!cards.length) return;
-      const isStickyActive = window.innerWidth >= 640 && window.innerHeight >= 680;
-      if (!isStickyActive) {
-        cards.forEach(c => { c.style.transform = ''; });
-        return;
-      }
       cards.forEach((card, i) => {
         const nextCard = cards[i + 1];
         if (!nextCard) {
@@ -3269,7 +3264,7 @@
         const gap = nextRect.top - rect.top;
         const maxGap = Math.max(120, rect.height * 0.9);
         const progress = Math.min(1, Math.max(0, 1 - gap / maxGap));
-        const scale = 1 - progress * 0.04;
+        const scale = 1 - progress * 0.045;
         card.style.transform = `scale(${scale.toFixed(4)})`;
       });
     }
