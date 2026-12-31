@@ -121,7 +121,7 @@
 
   <!-- Sticky Navbar -->
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-lineSoft dark:border-white/10 nav-scrolled transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[74px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+    <div class="nav-inner max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[74px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Logo -->
       <a href="#home" class="flex items-center shrink-0 rounded-lg dark:bg-white/95 dark:px-2 dark:py-1 transition-all duration-200">
         <img src="assets/images/logo-dark.png" alt="Info Tech Solution" width="215" height="51" class="h-9 sm:h-[42px] lg:h-[44px] w-auto max-w-[175px] sm:max-w-[215px] object-contain" />
@@ -183,7 +183,7 @@
     <!-- HERO SECTION -->
     <section id="home" class="hero-grid pt-24 pb-12 lg:pt-28 lg:pb-16 relative overflow-hidden">
       <!-- Subtle Blueprint Circuit SVG Accent -->
-      <svg class="circuit-accent absolute top-16 right-0 w-[440px] h-[340px] opacity-[0.14] dark:opacity-[0.18] pointer-events-none select-none hidden sm:block" viewBox="0 0 440 340" fill="none" aria-hidden="true">
+      <svg id="heroCircuitSvg" class="circuit-accent absolute top-16 right-0 w-[440px] h-[340px] opacity-[0.14] dark:opacity-[0.18] pointer-events-none select-none hidden sm:block" viewBox="0 0 440 340" fill="none" aria-hidden="true">
         <path d="M440 42 H310 L276 76 H190" stroke="#0EA567" stroke-width="1.2" stroke-dasharray="4 4"/>
         <path d="M440 120 H348 L314 154 H240 L214 180 H130" stroke="#14C97E" stroke-width="1.2"/>
         <path d="M440 232 H330 L292 270 H210" stroke="#0EA567" stroke-width="1.2" stroke-dasharray="3 5"/>
@@ -195,7 +195,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           <!-- Left Copy -->
-          <div class="lg:col-span-7 reveal visible">
+          <div id="heroCopyCol" class="lg:col-span-7 reveal visible">
             <h1 class="text-4xl sm:text-5xl lg:text-[3.55rem] font-bold tracking-tight leading-[1.15] text-obsidian dark:text-white mb-4" data-i18n="heroHeadline">
               আপনার ব্যবসার জন্য আধুনিক <span class="text-emeraldBrand dark:text-emeraldBright">ডিজিটাল সমাধান</span>, এক ছাদের নিচে!
             </h1>
@@ -281,7 +281,7 @@
           </div>
 
           <!-- Right Visual Composition: Interactive Tech Telemetry & Capabilities Card -->
-          <div class="lg:col-span-5 relative reveal reveal-delay-2 visible">
+          <div id="heroVisualCol" class="lg:col-span-5 relative reveal reveal-delay-2 visible">
             <div class="relative mx-auto max-w-md lg:max-w-none">
               <!-- Main Showcase Card with Cursor Spotlight + Interactive Telemetry Tabs -->
               <div class="spotlight-card hero-scan-sheen rounded-2xl bg-obsidian dark:bg-[#0B151B] p-5 sm:p-6 text-white shadow-lift relative overflow-hidden border border-white/15">
@@ -512,12 +512,13 @@
             <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight text-obsidian dark:text-white" data-i18n="aboutHeading">
               আপনার সকল ডিজিটাল সেবায় পূর্ণাঙ্গ ও বিশ্বস্ত ঠিকানা
             </h2>
+            <div class="scroll-line mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-emeraldBrand via-emeraldBright to-transparent"></div>
           </div>
           <div class="lg:col-span-6">
-            <p class="text-mutedInk dark:text-slate-300 leading-relaxed text-sm sm:text-base mb-2.5" data-i18n="aboutDesc">
+            <p data-scroll-read="0" class="text-mutedInk dark:text-slate-300 leading-relaxed text-sm sm:text-base mb-2.5" data-i18n="aboutDesc">
               বরিশাল থেকে শুরু করে সারাদেশের লোকাল বিজনেস, ক্লিনিক, শিক্ষাপ্রতিষ্ঠান ও উদীয়মান স্টার্টআপগুলোর জন্য আমরা নির্ভরযোগ্য ডিজিটাল সমাধান তৈরি করি। আমাদের লক্ষ্য শুধু একটা ওয়েবসাইট বা সফটওয়্যার বানিয়ে দেওয়া নয়—বরং ব্যবসার দৈনন্দিন কাজ সহজ করা, ব্র্যান্ডের বিশ্বাসযোগ্যতা বাড়ানো এবং দীর্ঘমেয়াদে পাশে থাকা।
             </p>
-            <p class="text-mutedInk dark:text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="aboutDesc2">
+            <p data-scroll-read="1" class="text-mutedInk dark:text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="aboutDesc2">
               অভিজ্ঞ ডেভেলপার, ডিজাইনার ও আইটি কনসালটেন্টদের সমন্বিত টিম নিয়ে আমরা কাজ শুরুর আগে আপনার প্রয়োজন শুনি, স্বচ্ছ পরিকল্পনা দিই এবং প্রতিটি প্রজেক্টে আধুনিক প্রযুক্তি ও মান নিশ্চিত করি।
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -931,7 +932,7 @@
             </div>
 
             <!-- Right 3-Photo Preview Mosaic -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+            <div data-parallax="14" class="lg:col-span-5 grid grid-cols-2 gap-2.5">
               <div class="col-span-2 aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-black/30 relative">
                 <img src="assets/images/safe-internet/session-04-barishal-govt.jpg" alt="Safe Internet for Women seminar at Barishal Govt. Nursing College" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-sm text-[10px] font-bold text-emeraldBright border border-white/15">1200+ Beneficiaries</span>
@@ -2972,6 +2973,7 @@
           activeTechFilter = btn.getAttribute('data-tech-filter');
           renderTechStack();
           safeCreateIcons();
+          observeScrollReveals();
         });
       });
 
@@ -2979,11 +2981,11 @@
         ? TECH_STACK_DATA
         : TECH_STACK_DATA.filter(x => x.key === activeTechFilter);
 
-      grid.innerHTML = list.map(group => {
+      grid.innerHTML = list.map((group, idx) => {
         const d = group[currentLang];
         const spanCls = activeTechFilter === 'all' ? group.span : 'lg:col-span-12';
         return `
-          <article class="spotlight-card ${spanCls} rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-emeraldBright/40 p-5 sm:p-6 transition-all duration-300 relative overflow-hidden">
+          <article style="--sr-delay: ${idx * 70}ms;" class="sr-item spotlight-card ${spanCls} rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-emeraldBright/40 p-5 sm:p-6 transition-all duration-300 relative overflow-hidden">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl border ${group.accent} flex items-center justify-center shrink-0">
@@ -3024,7 +3026,7 @@
 
       grid.innerHTML = `
         <!-- CARD 01 (Featured 7-Col Obsidian Bento + Live Radar Office Pin Widget) -->
-        <article class="spotlight-card md:col-span-2 lg:col-span-7 rounded-2xl bg-obsidian dark:bg-[#0B171D] text-white border border-white/15 p-6 sm:p-7 shadow-lift relative overflow-hidden flex flex-col justify-between gap-6">
+        <article style="--sr-delay: 0ms;" class="sr-item spotlight-card md:col-span-2 lg:col-span-7 rounded-2xl bg-obsidian dark:bg-[#0B171D] text-white border border-white/15 p-6 sm:p-7 shadow-lift relative overflow-hidden flex flex-col justify-between gap-6">
           <div class="aurora-orb-1 absolute -top-20 -right-16 w-56 h-56 rounded-full bg-emeraldBright/20 blur-3xl pointer-events-none"></div>
           <div class="absolute inset-0 opacity-[0.045] pointer-events-none" style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 32px 32px;"></div>
           <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-5xl sm:text-6xl font-bold text-white/[0.06] leading-none">01</span>
@@ -3070,7 +3072,7 @@
         </article>
 
         <!-- CARD 02 (5-Col Bento + Transparent Milestone Proof Widget) -->
-        <article class="spotlight-card md:col-span-1 lg:col-span-5 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-sky-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
+        <article style="--sr-delay: 75ms;" class="sr-item spotlight-card md:col-span-1 lg:col-span-5 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-sky-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
           <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-5xl font-bold text-obsidian/[0.04] dark:text-white/[0.05] leading-none">02</span>
           <div class="relative">
             <div class="flex items-center gap-2.5 mb-3">
@@ -3107,7 +3109,7 @@
         </article>
 
         <!-- CARD 03 (4-Col Bento + On-Time QA Gauge Widget) -->
-        <article class="spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-amber-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
+        <article style="--sr-delay: 130ms;" class="sr-item spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-amber-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
           <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-5xl font-bold text-obsidian/[0.04] dark:text-white/[0.05] leading-none">03</span>
           <div class="relative">
             <div class="flex items-center gap-2.5 mb-3">
@@ -3137,7 +3139,7 @@
         </article>
 
         <!-- CARD 04 (4-Col Bento + Responsive Device Trio Widget) -->
-        <article class="spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-violet-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
+        <article style="--sr-delay: 195ms;" class="sr-item spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-violet-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
           <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-5xl font-bold text-obsidian/[0.04] dark:text-white/[0.05] leading-none">04</span>
           <div class="relative">
             <div class="flex items-center gap-2.5 mb-3">
@@ -3174,7 +3176,7 @@
         </article>
 
         <!-- CARD 05 (4-Col Bento + Post-Launch Care Shield Widget) -->
-        <article class="spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-cyan-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
+        <article style="--sr-delay: 260ms;" class="sr-item spotlight-card md:col-span-1 lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-cyan-400/50 p-6 shadow-soft hover:shadow-lift transition-all duration-300 relative overflow-hidden flex flex-col justify-between gap-5">
           <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-5xl font-bold text-obsidian/[0.04] dark:text-white/[0.05] leading-none">05</span>
           <div class="relative">
             <div class="flex items-center gap-2.5 mb-3">
@@ -3205,7 +3207,7 @@
         </article>
 
         <!-- CARD 06 (Full 12-Col Banner Bento + All 6 Services Chips + Project CTA) -->
-        <article class="spotlight-card md:col-span-2 lg:col-span-12 rounded-2xl bg-gradient-to-r from-obsidian via-[#0F2420] to-obsidian dark:from-[#0B171B] dark:via-[#0E2420] dark:to-[#0B171B] text-white border border-emeraldBright/25 p-6 sm:p-8 shadow-lift relative overflow-hidden">
+        <article style="--sr-delay: 100ms;" class="sr-item spotlight-card md:col-span-2 lg:col-span-12 rounded-2xl bg-gradient-to-r from-obsidian via-[#0F2420] to-obsidian dark:from-[#0B171B] dark:via-[#0E2420] dark:to-[#0B171B] text-white border border-emeraldBright/25 p-6 sm:p-8 shadow-lift relative overflow-hidden">
           <div class="aurora-orb-2 absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-emeraldBright/20 blur-3xl pointer-events-none"></div>
           <span class="pointer-events-none select-none absolute top-4 right-6 font-mono text-5xl sm:text-6xl font-bold text-white/[0.06] leading-none">06</span>
 
@@ -3626,10 +3628,10 @@
       const msgs = WA_MESSAGES[currentLang];
       const enrollLabel = currentLang === 'bn' ? 'ইনরোল / বিস্তারিত জানুন' : 'Enroll / Ask Details';
 
-      grid.innerHTML = COURSES_DATA.map((course) => {
+      grid.innerHTML = COURSES_DATA.map((course, idx) => {
         const waHref = buildWaUrl(`${msgs.coursePrefix}${course.title}${msgs.courseSuffix}`);
         return `
-          <article class="spotlight-card group relative overflow-hidden rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-emeraldBrand/50 dark:hover:border-emeraldBright/50 p-6 shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4">
+          <article style="--sr-delay: ${(idx % 3) * 65}ms;" class="sr-item spotlight-card group relative overflow-hidden rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-emeraldBrand/50 dark:hover:border-emeraldBright/50 p-6 shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4">
             <span class="absolute top-0 inset-x-0 h-1 ${course.bar}"></span>
             <span class="pointer-events-none select-none absolute top-4 right-5 font-mono text-4xl font-bold text-obsidian/[0.05] dark:text-white/[0.06] leading-none">${course.num}</span>
 
@@ -3830,10 +3832,10 @@
       const impactLabel = currentLang === 'bn' ? 'অর্জিত প্রভাব' : 'Impact';
 
       if (sessionsGrid) {
-        sessionsGrid.innerHTML = SAFE_INTERNET_SESSIONS.map((item) => {
+        sessionsGrid.innerHTML = SAFE_INTERNET_SESSIONS.map((item, idx) => {
           const d = item[currentLang];
           return `
-            <article class="spotlight-card group rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-rose-400/50 overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col">
+            <article style="--sr-delay: ${(idx % 2) * 75}ms;" class="sr-item spotlight-card group rounded-2xl bg-white dark:bg-[#0D171C] border border-lineSoft dark:border-white/10 hover:border-rose-400/50 overflow-hidden shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col">
               <div class="relative aspect-[4/3] overflow-hidden bg-obsidian cursor-zoom-in" data-lightbox-src="${item.img}" data-lightbox-caption="${d.title} — ${d.tag}">
                 <img src="${item.img}" alt="${d.title}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -3860,10 +3862,10 @@
       }
 
       if (awardsGrid) {
-        awardsGrid.innerHTML = SAFE_INTERNET_AWARDS.map((item) => {
+        awardsGrid.innerHTML = SAFE_INTERNET_AWARDS.map((item, idx) => {
           const cap = item[currentLang];
           return `
-            <button type="button" data-lightbox-src="${item.img}" data-lightbox-caption="${cap}" class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-obsidian border border-lineSoft dark:border-white/10 shadow-soft hover:shadow-lift cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-emeraldBright/50">
+            <button type="button" style="--sr-delay: ${(idx % 3) * 60}ms;" data-lightbox-src="${item.img}" data-lightbox-caption="${cap}" class="sr-item group relative aspect-[4/3] rounded-xl overflow-hidden bg-obsidian border border-lineSoft dark:border-white/10 shadow-soft hover:shadow-lift cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-emeraldBright/50">
               <img src="${item.img}" alt="${cap}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3">
                 <span class="text-[11px] font-semibold text-white truncate pr-2">${cap}</span>
@@ -3895,6 +3897,7 @@
     }
 
     function showTeamPage(pushHistory = true) {
+      _smoothScroll.cancel();
       lastSubPageOrigin = '#about';
       document.querySelector('main').classList.add('hidden');
       document.getElementById('allProjectsView').classList.add('hidden');
@@ -3906,9 +3909,11 @@
       if (pushHistory) _pushSubPageHistory('team');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       safeCreateIcons();
+      observeScrollReveals();
     }
 
     function showAllProjectsPage(pushHistory = true) {
+      _smoothScroll.cancel();
       lastSubPageOrigin = '#portfolio';
       document.querySelector('main').classList.add('hidden');
       document.getElementById('teamView').classList.add('hidden');
@@ -3919,9 +3924,11 @@
       if (pushHistory) _pushSubPageHistory('projects');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       safeCreateIcons();
+      observeScrollReveals();
     }
 
     function showCoursesPage(pushHistory = true) {
+      _smoothScroll.cancel();
       lastSubPageOrigin = '#training-courses';
       document.querySelector('main').classList.add('hidden');
       document.getElementById('teamView').classList.add('hidden');
@@ -3933,9 +3940,11 @@
       if (pushHistory) _pushSubPageHistory('courses');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       safeCreateIcons();
+      observeScrollReveals();
     }
 
     function showSafeInternetPage(pushHistory = true) {
+      _smoothScroll.cancel();
       lastSubPageOrigin = '#safe-internet-preview';
       document.querySelector('main').classList.add('hidden');
       document.getElementById('teamView').classList.add('hidden');
@@ -3947,9 +3956,11 @@
       if (pushHistory) _pushSubPageHistory('safe-internet');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       safeCreateIcons();
+      observeScrollReveals();
     }
 
     function scrollToSectionOffset(hash) {
+      _smoothScroll.cancel();
       if (!hash || !hash.startsWith('#')) return;
       const target = document.querySelector(hash);
       if (!target) return;
@@ -3959,6 +3970,7 @@
     }
 
     function showHomePage(scrollToId = '', fromHistory = false) {
+      _smoothScroll.cancel();
       document.getElementById('allProjectsView').classList.add('hidden');
       document.getElementById('teamView').classList.add('hidden');
       document.getElementById('coursesView').classList.add('hidden');
@@ -3981,6 +3993,8 @@
       setTimeout(() => {
         updateTestiPosition(false);
         updateScrollSpy();
+        updateScrollChoreography();
+        observeScrollReveals();
       }, 120);
       safeCreateIcons();
     }
@@ -4175,7 +4189,7 @@
         const d = item[currentLang];
         const ansId = `faq-panel-${idx}`;
         return `
-          <div class="faq-item rounded-xl border border-lineSoft dark:border-white/10 bg-white dark:bg-[#0D171C] overflow-hidden transition-colors hover:border-emeraldBrand/40 dark:hover:border-emeraldBright/40">
+          <div style="--sr-delay: ${idx * 55}ms;" class="sr-item faq-item rounded-xl border border-lineSoft dark:border-white/10 bg-white dark:bg-[#0D171C] overflow-hidden transition-colors hover:border-emeraldBrand/40 dark:hover:border-emeraldBright/40">
             <button type="button" aria-expanded="false" aria-controls="${ansId}" class="faq-toggle w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-4">
               <span class="font-semibold text-base text-obsidian dark:text-white">${d.q}</span>
               <span class="faq-icon w-8 h-8 rounded-full border border-lineSoft dark:border-white/15 flex items-center justify-center shrink-0 transition-all duration-300 text-obsidian dark:text-white">
@@ -4610,8 +4624,176 @@
     }
 
     // ========================
-    // COUNTERS & ONE-SHOT SCROLL REVEAL (Zero flicker!)
+    // SMOOTH INERTIA WHEEL SCROLL (Desktop Pointer Only — Native Mobile Touch Preserved!)
     // ========================
+    const _smoothScroll = {
+      active: false,
+      targetY: 0,
+      currentY: 0,
+      rafId: null,
+      cancel() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        this.active = false;
+        document.documentElement.classList.remove('smooth-wheel-active');
+      },
+      sync() {
+        this.cancel();
+        this.targetY = window.scrollY;
+        this.currentY = window.scrollY;
+      }
+    };
+
+    function initSmoothWheelScroll() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (reduced || !finePointer) return;
+
+      function isInsideScrollableContainer(el, deltaY) {
+        let cur = el;
+        while (cur && cur !== document.body && cur !== document.documentElement) {
+          const style = window.getComputedStyle(cur);
+          const oy = style.overflowY;
+          if ((oy === 'auto' || oy === 'scroll') && cur.scrollHeight > cur.clientHeight + 2) {
+            if ((deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1) ||
+                (deltaY < 0 && cur.scrollTop > 1)) {
+              return true;
+            }
+          }
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+
+      function step() {
+        const diff = _smoothScroll.targetY - _smoothScroll.currentY;
+        if (Math.abs(diff) < 0.45) {
+          window.scrollTo(0, Math.round(_smoothScroll.targetY));
+          _smoothScroll.cancel();
+          return;
+        }
+        _smoothScroll.currentY += diff * 0.115;
+        window.scrollTo(0, _smoothScroll.currentY);
+        _smoothScroll.rafId = requestAnimationFrame(step);
+      }
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (document.body.classList.contains('overflow-hidden') || document.body.classList.contains('mobile-drawer-open')) return;
+        if (isInsideScrollableContainer(e.target, e.deltaY)) return;
+
+        e.preventDefault();
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (!_smoothScroll.active) {
+          _smoothScroll.currentY = window.scrollY;
+          _smoothScroll.targetY = window.scrollY;
+          _smoothScroll.active = true;
+          document.documentElement.classList.add('smooth-wheel-active');
+        }
+        const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.85 : e.deltaY;
+        _smoothScroll.targetY = Math.min(maxScroll, Math.max(0, _smoothScroll.targetY + delta));
+        if (!_smoothScroll.rafId) _smoothScroll.rafId = requestAnimationFrame(step);
+      }, { passive: false });
+
+      window.addEventListener('pointerdown', () => _smoothScroll.cancel(), { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+          _smoothScroll.cancel();
+        }
+      }, { passive: true });
+    }
+
+    // ========================
+    // CONTINUOUS SCROLL CHOREOGRAPHY (Header Condense, Hero Depth, About Reading Scrub, Subtle Parallax)
+    // Note: #services Sticky Card Stacking (updateServiceStackDepth) remains completely separate & untouched!
+    // ========================
+    function updateScrollChoreography() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const y = window.scrollY;
+
+      // 1) Compact Header Elevation Morph
+      const nav = document.getElementById('navbar');
+      if (nav) nav.classList.toggle('is-condensed', y > 36);
+
+      if (reduced) return;
+      const mainEl = document.querySelector('main');
+      if (!mainEl || mainEl.classList.contains('hidden')) return;
+
+      const vh = window.innerHeight || 800;
+
+      // 2) Hero Scroll-Linked Depth & Parallax Drift (0 -> 560px)
+      const heroCopy = document.getElementById('heroCopyCol');
+      const heroVisual = document.getElementById('heroVisualCol');
+      const heroCircuit = document.getElementById('heroCircuitSvg');
+      const heroP = Math.min(1, Math.max(0, y / 560));
+      if (heroCopy) {
+        heroCopy.style.transform = heroP > 0.001 ? `translate3d(0, ${(-heroP * 26).toFixed(1)}px, 0)` : '';
+        heroCopy.style.opacity = heroP > 0.001 ? (1 - heroP * 0.45).toFixed(3) : '';
+      }
+      if (heroVisual) {
+        const scale = 1 - heroP * 0.024;
+        heroVisual.style.transform = heroP > 0.001 ? `translate3d(0, ${(heroP * 16).toFixed(1)}px, 0) scale(${scale.toFixed(4)})` : '';
+      }
+      if (heroCircuit) {
+        heroCircuit.style.transform = heroP > 0.001 ? `translate3d(0, ${(heroP * 34).toFixed(1)}px, 0)` : '';
+      }
+
+      // 3) About Narrative Scroll-Scrubbed Reading Focus
+      document.querySelectorAll('[data-scroll-read]').forEach((el) => {
+        const idx = parseInt(el.getAttribute('data-scroll-read'), 10) || 0;
+        const rect = el.getBoundingClientRect();
+        const start = vh * (0.94 - idx * 0.04);
+        const end = vh * (0.54 - idx * 0.04);
+        const p = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, start - end)));
+        el.style.opacity = (0.42 + p * 0.58).toFixed(3);
+        el.style.transform = `translate3d(0, ${((1 - p) * 10).toFixed(1)}px, 0)`;
+      });
+
+      // 4) Subtle Viewport Parallax on Gateway Preview Media
+      document.querySelectorAll('[data-parallax]').forEach((el) => {
+        const range = parseFloat(el.getAttribute('data-parallax')) || 14;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > vh + 60) return;
+        const centerProgress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+        const offset = Math.max(-range, Math.min(range, centerProgress * range * 1.4));
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+    }
+
+    // ========================
+    // COUNTERS & ONE-SHOT SCROLL REVEALS + STAGGERED CASCADES
+    // ========================
+    function observeScrollReveals() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const vh = window.innerHeight || 800;
+
+      if (reduced) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        document.querySelectorAll('.sr-item').forEach(el => el.classList.add('is-shown'));
+        document.querySelectorAll('.scroll-line').forEach(el => el.classList.add('is-drawn'));
+        return;
+      }
+
+      if (window._revealObserver) {
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => window._revealObserver.observe(el));
+      }
+      if (window._cascadeObserver) {
+        document.querySelectorAll('.sr-item:not(.is-shown)').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.top < vh * 0.96 && rect.bottom > 0) {
+            requestAnimationFrame(() => el.classList.add('is-shown'));
+          } else {
+            window._cascadeObserver.observe(el);
+          }
+        });
+      }
+      if (window._lineObserver) {
+        document.querySelectorAll('.scroll-line:not(.is-drawn)').forEach(el => window._lineObserver.observe(el));
+      }
+    }
+
     function initObservers() {
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -4620,30 +4802,50 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+      const cascadeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-shown');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -18px 0px' });
+
+      const lineObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-drawn');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
 
       window._revealObserver = revealObserver;
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+      window._cascadeObserver = cascadeObserver;
+      window._lineObserver = lineObserver;
+      observeScrollReveals();
 
+      // Silky cubic-out rAF counter
       const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          const target = parseInt(el.getAttribute('data-target'), 10);
-          let current = 0;
-          const step = Math.max(1, Math.ceil(target / 40));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              el.textContent = target;
-              clearInterval(timer);
-            } else {
-              el.textContent = current;
-            }
-          }, 26);
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          const duration = 1100;
+          const startTime = performance.now();
+          function tick(now) {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(eased * target);
+            if (t < 1) requestAnimationFrame(tick);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(tick);
           counterObserver.unobserve(el);
         });
-      }, { threshold: 0.4 });
+      }, { threshold: 0.35 });
 
       document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
     }
@@ -4662,9 +4864,7 @@
       startHeroSvcPill();
       startHeroWorkflow();
       safeCreateIcons();
-      if (window._revealObserver) {
-        document.querySelectorAll('.reveal:not(.visible)').forEach(el => window._revealObserver.observe(el));
-      }
+      observeScrollReveals();
     }
 
     // ========================
@@ -4676,8 +4876,9 @@
       initObservers();
       initTelemetryTabs();
       initCursorSpotlight();
+      initSmoothWheelScroll();
 
-      // Scroll listener (rAF-throttled)
+      // Unified rAF Scroll Listener
       let stackRafPending = false;
       window.addEventListener('scroll', () => {
         if (!stackRafPending) {
@@ -4685,11 +4886,13 @@
           requestAnimationFrame(() => {
             updateServiceStackDepth();
             updateScrollSpy();
+            updateScrollChoreography();
             stackRafPending = false;
           });
         }
       }, { passive: true });
       updateScrollSpy();
+      updateScrollChoreography();
 
       // Theme & Language buttons
       document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
@@ -4698,6 +4901,7 @@
 
       // Back-to-top button
       document.getElementById('backToTopBtn')?.addEventListener('click', () => {
+        _smoothScroll.cancel();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
